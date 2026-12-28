@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="mb-4">
+    {% if object %}Update{% else %}Add{% endif %} a tag
+  </h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}
